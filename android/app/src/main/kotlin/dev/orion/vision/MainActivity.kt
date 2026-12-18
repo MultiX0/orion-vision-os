@@ -31,6 +31,7 @@ class MainActivity : FlutterActivity() {
     private lateinit var wake: WakeModule
     private lateinit var shizuku: ShizukuModule
     private lateinit var audio: AudioModule
+    private lateinit var speech: SpeechModule
     private lateinit var perf: PerfHints
     private lateinit var compositor: NativeCompositor
     private var keySink: EventChannel.EventSink? = null
@@ -49,6 +50,7 @@ class MainActivity : FlutterActivity() {
         wake = WakeModule(this, messenger)
         shizuku = ShizukuModule(this, textures, messenger)
         audio = AudioModule(this, messenger)
+        speech = SpeechModule(this, messenger)
         perf = PerfHints(this, messenger)
         compositor = NativeCompositor(this, flutterEngine.renderer)
         compositor.cameraHook = { target -> camera.nativeTarget = target }
@@ -347,6 +349,7 @@ class MainActivity : FlutterActivity() {
         if (::wake.isInitialized) wake.dispose()
         if (::shizuku.isInitialized) shizuku.dispose()
         if (::audio.isInitialized) audio.dispose()
+        if (::speech.isInitialized) speech.dispose()
         super.onDestroy()
     }
 

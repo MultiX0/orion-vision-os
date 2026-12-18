@@ -49,6 +49,7 @@ import 'hand_models.dart';
 import 'perf_governor.dart';
 import 'native_compositor.dart';
 import 'perf_sweep.dart';
+import 'phone_speech.dart';
 import 'scripted_assistant.dart';
 import 'voice_session.dart';
 import 'voice_sink.dart';
@@ -336,12 +337,12 @@ class OrionRuntime {
     scripted = buildAssistantClient();
     pcmSink = AndroidPcmSink();
     access = AssistantAccess(vault: AndroidKeyVault(), settings: settings);
-    // The command's sound goes to Fish Audio's speech to text and nowhere
-    // else; without the Fish key nothing listens (the setup asks for it).
+    // The command goes to Fish Audio's speech to text with its key, and to
+    // the phone's own recognizer without it.
     speech = CaptureSpeechToText(
       wake: wake,
       asr: FishAsr(keyProvider: access.fishKey),
-      fallback: const NoSpeechToText(),
+      fallback: PhoneSpeechToText(),
     );
     // The Browser's tools (lib/browser): the page through JavaScript, the
     // input through the same port as the assistant's taps. A new push to
@@ -848,7 +849,7 @@ class OrionRuntime {
   /// ARCore failed while running and CameraX took over: ARCore is tried
   /// again by itself (after 6 s, then 20 s, then 60 s), because without it
   /// the windows only turn with the head, the compositor has no camera and
-  /// a recording falls to Flutter's slow path (session ce338844).
+  /// a recording falls to Flutter's slow path.
   int _arRetries = 0;
   Timer? _arRetryTimer;
   bool _arRestoring = false;

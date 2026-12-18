@@ -8,8 +8,9 @@ class SpeechResult {
   final double? confidence;
 }
 
-/// Speech to text. The app's implementation records the command itself and
-/// sends it to Fish Audio; tests use a fake that emits scripted results.
+/// Speech to text. The app records the command itself and sends it to Fish
+/// Audio, or uses the phone's own recognizer without a Fish key; tests use a
+/// fake that emits scripted results.
 abstract class SpeechToTextPort {
   Future<bool> initialize();
   bool get available;
@@ -27,9 +28,7 @@ abstract class SpeechToTextPort {
 }
 
 /// No voice input: nothing listens, and the assistant says that a command
-/// can be typed instead. It stands where a recogniser would when the Fish
-/// Audio key is missing, so the microphone's sound goes to Fish Audio or
-/// nowhere.
+/// can be typed instead. For tests and for phones with no recognizer.
 class NoSpeechToText implements SpeechToTextPort {
   const NoSpeechToText();
 

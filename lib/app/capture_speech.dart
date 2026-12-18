@@ -6,6 +6,7 @@ import 'package:orion_assistant/orion_assistant.dart';
 
 import '../core/platform/channels.dart';
 import '../wake/wake_detector.dart';
+import 'phone_speech.dart';
 
 /// Where a voice command is.
 enum SpeechStage { idle, listening, transcribing }
@@ -15,8 +16,9 @@ enum SpeechStage { idle, listening, transcribing }
 /// from just after the wake word, measures the level for the listening
 /// capsule and ends on voice activity with a hangover; the recording then
 /// goes to Fish Audio speech to text, which detects English and Arabic by
-/// itself. Without the Fish key nothing listens ([fallback] is a port that
-/// says so): the command's sound goes to Fish Audio or nowhere.
+/// itself. Without the Fish key the command goes to [fallback], the phone's
+/// own recognizer, and the wake word loop rests while it listens so the two
+/// never share the microphone.
 class CaptureSpeechToText implements SpeechToTextPort {
   CaptureSpeechToText({required this.wake, required this.asr, required this.fallback});
 
@@ -66,15 +68,18 @@ class CaptureSpeechToText implements SpeechToTextPort {
     await wake.configureCapture(on: key);
     if (_useFallback && !_fallbackReady) {
       _fallbackReady = await fallback.initialize();
-      _fbResults = fallback.results.listen((r) {
+      _fbResults ??= fallback.results.listen((r) {
         if (r.isFinal) {
           _listening = false;
           _setStage(SpeechStage.idle);
           lastText = r.text;
+          final fb = fallback;
+          if (r.text.isEmpty && fb is PhoneSpeechToText) problem.value = fb.lastProblem;
+          unawaited(wake.pause(false));
         }
         _results.add(r);
       });
-      _fbLevel = fallback.level.listen(_level.add);
+      _fbLevel ??= fallback.level.listen(_level.add);
     }
   }
 
@@ -108,8 +113,16 @@ class CaptureSpeechToText implements SpeechToTextPort {
     _listening = true;
     problem.value = null;
     if (_useFallback) {
-      // The recogniser needs the microphone; the wake loop is paused by the app.
+      // The recognizer needs the microphone: the wake loop lets it go first
+      // (it stops its recording within one audio chunk).
       _setStage(SpeechStage.listening);
+      await wake.pause(true);
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      if (_cancelled) {
+        _finish('');
+        unawaited(wake.pause(false));
+        return;
+      }
       await fallback.listen(locale: locale, pauseFor: pauseFor);
       return;
     }
@@ -180,7 +193,14 @@ class CaptureSpeechToText implements SpeechToTextPort {
 
   @override
   Future<void> cancel() async {
-    if (_useFallback) return fallback.cancel();
+    if (_useFallback) {
+      _cancelled = true;
+      _listening = false;
+      _setStage(SpeechStage.idle);
+      await fallback.cancel();
+      await wake.pause(false);
+      return;
+    }
     if (stage.value == SpeechStage.idle) return;
     _cancelled = true;
     await wake.captureStop('cancel');
