@@ -81,7 +81,7 @@ class HeadTracker {
   double reanchorDeg = 0;
 
   /// ARCore's capture times and the rotation sensor's should be one clock
-  /// (elapsedRealtime); session 54afcfc2 read frames 72 ms in the future of
+  /// (elapsedRealtime); one test read frames 72 ms in the future of
   /// the newest sensor sample. A capture time not between 0 and 500 ms
   /// behind the newest sample is placed [fallbackAgeUs] behind it instead
   /// (for the passthrough's warp and the heading correction), and counted.
@@ -100,7 +100,7 @@ class HeadTracker {
 
   int _stable = 0;
 
-  /// Zero-velocity update (2026-11-18, session a6b2bb39: seated, ARCore in a
+  /// Zero-velocity update (in one test, seated, ARCore in a
   /// dim room walked the head 7.5 m away while it said "tracking"): while
   /// [motion] says the head is still, ARCore's translation is not used (the
   /// position holds, the rotation is ARCore's); what it moved goes into the

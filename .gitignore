@@ -52,3 +52,4 @@ android/.kotlin/
 !test/hands/fixtures/*.jsonl
 node_modules/
 Thumbs.db
+test/**/failures/

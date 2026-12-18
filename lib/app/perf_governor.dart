@@ -255,7 +255,7 @@ class PerfGovernor extends ChangeNotifier {
       hintStats = await _hints.configure(adpf: t.adpf, sustained: t.sustained);
     }
     // The display stays at the asked rate at every step (I want
-    // 60; a 30 Hz step was taken in session 54afcfc2 and felt as drops).
+    // 60; a 30 Hz step was taken in a test and felt as drops).
     final hz = t.refreshHz;
     if (hz != _refreshAsked) {
       _refreshAsked = hz;

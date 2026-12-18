@@ -336,9 +336,9 @@ abstract final class DeveloperSection {
       r.card([
         r.toggle('Fast commands (on device)', c.fastCommands(), c.setFastCommands,
             detail: 'Open, close, move, resize, recenter, scroll, volume and recording run on the phone with no request '
-                'to Claude, with a short cached reply. Anything else still goes to Claude'),
+                'to the language model, with a short cached reply. Anything else still goes to the model'),
         r.toggle('End simple replies in one round', c.oneRound(), c.setOneRound,
-            detail: 'When Claude answers a one-step command with its action and a reply, the follow-up request is not sent'),
+            detail: 'When the model answers a one-step command with its action and a reply, the follow-up request is not sent'),
       ]),
       r.card([
         r.button('Head sync', c.sync(), () => c.setSync(next(const ['warp', 'smooth', 'frame'], c.sync())),

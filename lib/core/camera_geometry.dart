@@ -108,7 +108,7 @@ ArCameraConfig? chooseArConfig(
         // is the stream ARCore tracks from, and a 1280 x 720 one cost
         // ARCore enough on the hot phone that its tracking lost images
         // ("Failed to find an image with the requested timestamp", 531 in
-        // session 54afcfc2); the hands take 640 x 480 4:3 well.
+        // one test); the hands take 640 x 480 4:3 well.
         if (smallCpuImage) -(x.imageW - cpuWidth).abs(),
         if (aspect == 'auto') b(x.sameAspect),
         if (aspect == 'auto') b(x.textureIs43),

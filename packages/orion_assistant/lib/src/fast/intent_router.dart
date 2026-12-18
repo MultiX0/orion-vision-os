@@ -6,12 +6,12 @@
 /// The whole utterance must be explained by one rule (after the politeness
 /// words and the wake word are taken off), and an app must resolve to the
 /// registry. Anything else, a second clause ("and search for ..."), a
-/// question, a negation, an unknown target, goes to Claude: the router never
+/// question, a negation, an unknown target, goes to the language model: the router never
 /// guesses. It was measured against a character n-gram classifier and a
 /// static-embedding classifier and kept for being exact.
 library;
 
-/// The router's answer. [intent] is `none` when the command goes to Claude.
+/// The router's answer. [intent] is `none` when the command goes to the language model.
 class RoutedIntent {
   const RoutedIntent(this.intent, {this.slots = const <String, String>{}, this.confidence = 0, this.rule = '', this.micros = 0});
 

@@ -109,7 +109,7 @@ class PassthroughRenderer {
             // Never wait for Flutter to take the last frame: with the default
             // swap interval the swap blocks while Flutter's raster is behind
             // (a slow frame, a recording), which held ARCore's thread for
-            // 400 ms at a time (session 37ecb34a: 10 "no arcore frame"
+            // 400 ms at a time (in one test: 10 "no arcore frame"
             // losses). Interval 0 lets the newest camera frame replace one
             // Flutter has not drawn yet.
             val ok = EGL14.eglSwapInterval(display, 0)

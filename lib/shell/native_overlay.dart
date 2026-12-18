@@ -85,7 +85,7 @@ class NativeOverlay {
 /// window is nearer" (the hand at least [marginM] farther from the head than
 /// the hit point) uncovers it, and only a hand back within [marginM] / 2 of it
 /// covers it again. The hand's depth near the camera is the least reliable
-/// figure the tracker has (session b34333bb read 5 cm), hence the margin.
+/// figure the tracker has (one test read 5 cm), hence the margin.
 class HandDepthGate {
   HandDepthGate({this.marginM = 0.08});
 

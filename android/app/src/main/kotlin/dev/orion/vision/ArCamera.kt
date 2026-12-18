@@ -332,7 +332,7 @@ class ArCamera(
         override fun run() {
             if (!running) return
             // The first frame after a start or a resume may take long on a
-            // hot phone under the app's start (session ce338844: the 3 s
+            // hot phone under the app's start (in one test: the 3 s
             // rule fired before any frame, and the whole session ran on
             // CameraX with the recording on Flutter's path at 3 fps).
             val limit = if (firstFrameSeen) 4000L else 15000L

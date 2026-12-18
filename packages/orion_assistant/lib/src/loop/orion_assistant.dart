@@ -616,7 +616,7 @@ class OrionAssistant extends ChangeNotifier {
 
   /// Runs a routed command on the device. Returns null when it cannot run
   /// here (the window it names is not open, no window is focused, the app
-  /// has no such action); the command then goes to Claude.
+  /// has no such action); the command then goes to the language model.
   Future<CommandRecord?> _runFast(String text, RoutedIntent r) async {
     final steps = _fastSteps(r);
     if (steps == null) return null;
@@ -736,7 +736,7 @@ class OrionAssistant extends ChangeNotifier {
         return one(onFocused('move_window', const <String, Object?>{'to': 'leave', 'amount': 1}));
       case 'scroll':
         // "Next reel" is a reel step only in the reels and Shorts feeds; on
-        // the big screen or a page it means something else (Claude decides).
+        // the big screen or a page it means something else (the model decides).
         if (r.slots['reel'] == 'true' && !_reelFeeds.contains(focused?.id)) return null;
         return one(onFocused('scroll', <String, Object?>{'direction': r.slots['direction'] ?? 'down', 'amount': 1}));
       case 'back':
@@ -745,7 +745,7 @@ class OrionAssistant extends ChangeNotifier {
         if (_reelFeeds.contains(focused?.id)) return null;
         return one(onFocused('key', <String, Object?>{'name': 'back'}));
       case 'home':
-        // A page's home key or Orion's Home View: ambiguous, Claude decides.
+        // A page's home key or Orion's Home View: ambiguous, the model decides.
         return null;
       case 'start_recording':
       case 'stop_recording':
