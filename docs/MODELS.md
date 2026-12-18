@@ -9,7 +9,8 @@ are measured on data the models never saw in training.
 | Hand points | Google MediaPipe Hand Landmarker | yes |
 | Hand points, next version | my own model | no, in training |
 | Pinch | a rule on the hand points; my own model in training | the rule |
-| Voice assistant | Fish Audio Live 3 Duplex | yes, with your own API key |
+| Speech to text and voice | Fish Audio, or the phone's own when there is no key | yes, the key is optional |
+| Assistant | the language model you choose | yes, the key is optional |
 
 ## Wake word: "Orion"
 
@@ -17,10 +18,11 @@ There is no ready-made model that knows this word, so I trained one from zero.
 
 **What it is**
 
-- A small 1D ResNet in the microWakeWord style. The shipped model is four training runs working together.
-- 893,377 parameters per run, 3.57 million in total, 14.3 MB as an ONNX file.
+- A small 1D ResNet in the microWakeWord style. The shipped model is two training runs working together, one 64
+  channels wide and one 96 channels wide, averaged inside one ONNX file of 11.6 MB.
 - It hears a window of 1.5 seconds of sound at 16 kHz, turned into 40 frequency bands.
-- It runs on the phone with ONNX Runtime on one CPU thread and gives a score every 100 milliseconds.
+- It runs on the phone with ONNX Runtime on one CPU thread and gives a score every 80 milliseconds. It fires when the
+  median of the last three scores passes the threshold.
 
 **The data**
 
@@ -40,40 +42,40 @@ The model also has to learn what is NOT the word:
 - 82 hours of real public speech (Common Voice English and Arabic, MASC, LibriSpeech, SADA),
 - 21 hours of noise and music (FSD50K, WHAM, ESC-50, MUSAN, DEMAND).
 
-The final model is trained on English and Arabic, with 119,032 generated clips.
-
 **The result**
 
-Tested on 113.7 hours of speech the model never heard: 16,422 clips, 13,076 of them with the word, all from voices
-that are not in the training data.
+The thresholds were set on 150.3 hours of speech the model never trained on. Then I checked them on 41.5 more hours
+that were used for nothing else, and on 2,878 clips of the word from 114 voices that are not in the training data.
 
-| False wakes per hour | Wake words caught |
-|---|---|
-| 0.02 | 66.2 % |
-| 0.05 | 75.8 % |
-| **0.1** | **82.0 %** |
-| 0.2 | 83.5 % |
-| 0.5 | 85.3 % |
-| 1 | 87.1 % |
-| 5 | 91.9 % |
+| Setting | False wakes per hour, checked | Wake words caught |
+|---|---|---|
+| **Strict (used on the phone)** | **0.22** | **83.1 %** |
+| Normal | 0.70 | 88.1 % |
+| Sensitive | 1.35 | 90.0 % |
 
-At the setting used on the phone (about one false wake in ten hours):
+On the strict setting that is about one false wake in four and a half hours of speech around you. English and Arabic
+are close: 81.7 % and 84.5 % on the new voices.
+
+How noise changes it (strict setting, the larger test set of 13,076 clips):
 
 | | Caught |
 |---|---|
-| English | 84.8 % |
-| Arabic | 79.5 % |
-| Quiet room (20 dB above the noise) | 94.5 % |
-| Noisy (10 dB) | 89.3 % |
-| Very noisy (5 dB) | 81.1 % |
-| Noise as loud as the voice (0 dB) | 62.9 % |
+| Quiet room (20 dB above the noise) | 93.4 % |
+| Noisy (10 dB) | 87.0 % |
+| Very noisy (5 dB) | 78.1 % |
+| Noise as loud as the voice (0 dB) | 59.3 % |
 
-My target was 85 % at 0.1 false wakes per hour. The model is at 82.0 %, so it is not there yet.
+My target was 85 % at 0.1 false wakes per hour. The model is close but not there yet.
+
+**How it got here**
+
+The graphs below are from the model before this one, a mix of four runs that caught 82.0 % at 0.1 false wakes per
+hour on its own test set. The current model replaced it after more data and two wider runs.
 
 ![Wake words caught against false wakes per hour](images/wake_hits_vs_false_wakes.png)
 
-The first model, two days before the final one, caught 52.8 % with 13.6 false wakes per hour. The final one catches
-82.0 % with 0.1 false wakes per hour: 136 times fewer false wakes.
+The first model caught 52.8 % with 13.6 false wakes per hour. Two days later the four-run model caught 82.0 % with 0.1
+false wakes per hour: 136 times fewer false wakes.
 
 ![Every training run at the same false wake rate, and the first model against the final one](images/wake_first_vs_final.png)
 
@@ -128,9 +130,16 @@ of pinches caught, at most 0.1 false presses per minute).
 
 ## Voice assistant
 
-Orion speaks with [Fish Audio](https://fish.audio/?fpr=ipdev)'s Live 3 Duplex model. This one is not mine: you use it
-with your own Fish Audio API key. It listens while it talks, so you can interrupt it or stop to think.
+Both keys are optional.
 
-## Where the models will be
+- With a [Fish Audio](https://fish.audio/?fpr=ipdev) key, Fish Audio turns your speech into text and Orion answers in
+  its Fish Audio voice. Without it, the phone's own speech recognition and voice are used.
+- The assistant thinks with a language model you pick: Claude, ChatGPT, Gemini, Groq, DeepSeek, Mistral, xAI,
+  OpenRouter, or any server that speaks the OpenAI API. Without a key the headset, the windows and the hands all work,
+  and the assistant waits until you add one in Settings.
 
-The models I trained will be published on Hugging Face when their training is finished. This page will get the links.
+## Where the models are
+
+- The wake word model ships inside the app (`assets/wake/`) and is attached to the
+  [releases](https://github.com/MultiX0/orion-vision-os/releases) with its codec file.
+- My hand models will be published when their training is finished. This page will get the links.

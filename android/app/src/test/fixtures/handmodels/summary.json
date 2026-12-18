@@ -1,0 +1,20 @@
+{
+ "pinch": {
+  "cases": 9,
+  "grid_rows": 1336,
+  "presses_v2": 6
+ },
+ "mask": {
+  "hand_px_v2": 5176,
+  "hand_px_v1": 5206
+ },
+ "det": {
+  "boxes_0.5": 0,
+  "boxes_0.05": 9
+ },
+ "lm": {
+  "mp2_presence": 0.01809343695640564,
+  "r2_presence": 0.9841916049681482,
+  "r2_int8_vs_fp32_px": 18.683999999999994
+ }
+}

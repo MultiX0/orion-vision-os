@@ -60,14 +60,15 @@ Today the hand points come from Google's MediaPipe Hand Landmarker. My own hand 
 ## 7. Voice
 
 A very small model listens all the time for one word, "Orion". It runs on the phone and nothing leaves the phone
-while it waits. When it hears the word, the assistant starts listening. There are two modes:
+while it waits. When it hears the word, or you press the volume key, the assistant starts listening. Your speech
+becomes text, a language model decides what to do (open an app, close everything, search), and the reply is spoken.
 
-| Mode | How it works | Good for |
-|---|---|---|
-| Classic | Your speech becomes text, a language model decides what to do, the reply becomes speech. | Commands: open an app, close everything, search. |
-| Live | Fish Audio's Live 3 Duplex model listens while it talks. You can interrupt it, or stop to think, and it follows. | Talking with the assistant like with a person in the room. |
+Both API keys are optional, and you can skip them on the first screen:
 
-The voice assistant needs your own API keys: a Fish Audio key for the voice, and a key from an AI provider.
+- **Fish Audio key:** speech to text and Orion's voice. Without it, the phone's own speech recognition and voice are
+  used.
+- **Language model key:** the assistant's brain, from the provider you choose. Without it everything else still works,
+  and the assistant waits until you add a key in Settings.
 
 ## What a phone needs
 
