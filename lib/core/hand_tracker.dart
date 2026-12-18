@@ -686,7 +686,7 @@ class _Track {
   /// [HandTunables.pinchMotionAboveRatio] of the press threshold. Means over
   /// several frames, so landmark noise makes neither the drop nor the stop;
   /// a slow drift moves too little between the two windows. A real pinch
-  /// near the camera stops at 0.30 to 0.39 (session b34333bb) from about
+  /// near the camera stops at 0.30 to 0.39 from about
   /// 0.5.
   bool _contactByMotion(HandTunables k, double r, int tUs, double on) {
     if (!k.pinchMotion || _history.length < 3) return false;

@@ -412,7 +412,7 @@ class StillDetector {
   Motion at(int tUs) => lastUs == 0 || tUs - lastUs > staleUs ? Motion.unknown : _state;
 }
 
-/// The last defence against drift (2026-11-18, session a6b2bb39): a World
+/// The last defence against drift: a World
 /// window placed within [reachM] that ends more than [leashM] farther from
 /// the head than when it was placed, while the head has not walked (its
 /// accepted translation since then is under half the growth), is drift:

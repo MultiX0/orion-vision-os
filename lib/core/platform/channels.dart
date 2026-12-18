@@ -264,6 +264,26 @@ class WakeChannel {
       _e.receiveBroadcastStream().map((e) => (e as Map<Object?, Object?>).map((k, v) => MapEntry(k.toString(), v)));
 }
 
+/// The phone's own speech recognition (SpeechModule), for voice commands
+/// without a Fish Audio key.
+class SpeechChannel {
+  static const _m = MethodChannel('orion/speech');
+  static const _e = EventChannel('orion/speech/events');
+
+  static Future<bool> available() async => (await _m.invokeMethod<bool>('available')) ?? false;
+
+  /// Starts one session in the phone's language. False when it could not start.
+  static Future<bool> listen({int pauseMs = 1500}) async =>
+      (await _m.invokeMethod<bool>('listen', {'pauseMs': pauseMs})) ?? false;
+
+  static Future<void> stop() => _m.invokeMethod('stop');
+  static Future<void> cancel() => _m.invokeMethod('cancel');
+
+  /// {event: level|partial|final|error, ...}.
+  static Stream<Map<String, dynamic>> events() =>
+      _e.receiveBroadcastStream().map((e) => (e as Map<Object?, Object?>).map((k, v) => MapEntry(k.toString(), v)));
+}
+
 /// Android's performance hints, the display's frame rate and the sustained
 /// performance mode.
 class PerfChannel {

@@ -27,7 +27,7 @@ class HandTunables {
 
   /// Ratio mode: the tip distance over the wrist-to-middle-knuckle length
   /// (about 9.5 cm on an adult hand, so 0.30 is about 2.9 cm). My
-  /// presses read 0.75 to 2.5 cm (session 37ecb34a, 18 presses, median 1.5),
+  /// presses read 0.75 to 2.5 cm (one test, 18 presses, median 1.5),
   /// so 0.30 takes them all. Also the 2D fallback when no world landmarks come.
   double pinchOnRatio = 0.30;
 
@@ -73,7 +73,7 @@ class HandTunables {
   /// margin, and takes a 0.01 smaller step.
   String pinchSensitivity = 'normal';
 
-  /// Near the camera (session b34333bb: 436 of 455 hand frames nearer than
+  /// Near the camera (in one test: 436 of 455 hand frames nearer than
   /// 25 cm, my presses there read 0.25 to 0.30 and runs of hovers at 0.30
   /// to 0.39 went by without a press) the tips never read as close as they
   /// do farther away. Between [pinchNearStartM] and [pinchNearFullM] of
@@ -244,7 +244,7 @@ class HandTunables {
 
   /// Build the model's input from the camera planes in one pass into pooled
   /// bitmaps (HandInputKernel); off = the old three-copy path, 50 ms a frame
-  /// on the hot phone (session 37ecb34a).
+  /// on the hot phone.
   bool handsFastPrep = true;
 
   /// The padded input keeps the plain input's size (the picture is scaled
@@ -314,8 +314,8 @@ class HandTunables {
   /// segmenter (body skin) on a crop around the hand, inside the landmark
   /// silhouette grown by [occlusionSegGrow]. Off: the silhouette alone.
   ///
-  /// Off by default since 2026-11-17: on the hot phone one segmentation took
-  /// 600 to 1,400 ms (session 37ecb34a, `perf.seg_ms`), so every mask was
+  /// Off by default: on the hot phone one segmentation took
+  /// 600 to 1,400 ms (`perf.seg_ms` in one test), so every mask was
   /// older than the 150 ms the shell accepts and the silhouette was drawn
   /// anyway, while the model held the GPU the hands and the frame need.
   bool occlusionSegment = false;

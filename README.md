@@ -1,17 +1,57 @@
-# Orion Vision OS
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/logo-star-white.svg">
+    <img src="docs/images/readme/logo-star-black.svg" width="96" alt="The Orion star">
+  </picture>
+</p>
 
-Orion Vision OS turns the Android phone you already have into a mixed reality headset. The phone goes into a cheap
-phone VR viewer, its back camera shows you the room, and windows float in that room: a browser, YouTube, notes,
-settings and more. You move them with your hands and you talk to Orion, the voice assistant, to open, close and search.
+<h1 align="center">Orion Vision OS</h1>
+
+<p align="center">
+  Turn the Android phone you already have into a mixed reality headset.<br>
+  Windows that stay in your room, your hands to move them, and Orion to talk to.
+</p>
+
+<p align="center">
+  <a href="https://github.com/MultiX0/orion-vision-os/releases"><img src="https://img.shields.io/github/v/release/MultiX0/orion-vision-os?include_prereleases&style=flat-square&color=a8ccd8&labelColor=16161c&label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/platform-Android%2010%2B-a8ccd8?style=flat-square&labelColor=16161c" alt="Android 10 or newer">
+  <img src="https://img.shields.io/badge/flutter-3.44.1-a8ccd8?style=flat-square&labelColor=16161c" alt="Flutter 3.44.1">
+  <img src="https://img.shields.io/badge/status-early%20alpha-a8ccd8?style=flat-square&labelColor=16161c" alt="Early alpha">
+</p>
+
+<p align="center">
+  <a href="https://github.com/MultiX0/orion-vision-os/releases"><b>Download the APK</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/HOW_IT_WORKS.md">How it works</a>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/MODELS.md">The models</a>
+  &nbsp;&middot;&nbsp;
+  <a href="SUPPORTED_DEVICES.md">Supported phones</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/view_apps_in_the_room.jpg" alt="The app grid floating in my room, seen from inside the viewer">
+</p>
+
+The phone goes into a cheap phone VR viewer, its back camera shows you the room, and windows float in that room: a
+browser, YouTube, notes, settings and more. You move them with your hands and you talk to Orion, the voice assistant,
+to open, close and search.
 
 This is the project from my video. It is an early alpha: it works on my phone, it gets hot, and a lot is still
 changing.
 
-![The app grid floating in my room, seen from inside the viewer](docs/images/view_apps_in_the_room.jpg)
+## Get it running
 
-- [How it works](docs/HOW_IT_WORKS.md): every layer, with pictures
-- [The models](docs/MODELS.md): what runs on the phone, the data, the numbers and the graphs
-- [Supported phones](SUPPORTED_DEVICES.md): the full list by brand and model
+1. **Download** the newest `OrionVisionOS-*.apk` from the [releases](https://github.com/MultiX0/orion-vision-os/releases)
+   on your phone, open it, and allow installing apps from your browser or file manager when Android asks.
+2. **Open Orion Vision OS** and allow the camera and the microphone.
+3. **The two keys are optional.** The first screen asks for a Fish Audio key, then for a language model key. Press
+   **Skip** on either one and the system still runs. You can add them later in Settings > Assistant.
+4. **Put the phone in the viewer** in landscape. The home view appears in front of you. Say "Orion" or press a volume
+   key to talk.
+
+Needs Android 10 or newer. Windows that stay in the room need ARCore; on a phone without it the windows follow your
+head instead.
 
 ## What you need
 
@@ -20,12 +60,12 @@ changing.
 2. **A phone VR viewer.** Any one works if its front leaves the back cameras of the phone uncovered, because the system
    has to see the room. They start at about 15 USD. Mine is a VR Shinecon that cost about 25 USD. I am designing our
    own 3D-printed viewer; until it is done, use any viewer you have.
-3. **API keys, if you want them.** Both are optional and you can skip them on the first screen:
-   - a [Fish Audio](https://fish.audio/?fpr=ipdev) key, for speech to text and Orion's voice. Without it the phone's
-     own speech recognition and voice are used;
-   - a key from the AI provider you like (Claude, ChatGPT, Gemini, Groq, DeepSeek, Mistral, xAI, OpenRouter, or any
-     server that speaks the OpenAI API). Without it the headset, the windows and the hands all work, and the assistant
-     waits until you add a key in Settings.
+3. **API keys, if you want them.** Both are optional:
+
+   | Key | What it adds | Without it |
+   |---|---|---|
+   | [Fish Audio](https://fish.audio/?fpr=ipdev) | Speech to text and Orion's own voice | The phone's own speech recognition and voice are used |
+   | A language model: Claude, ChatGPT, Gemini, Groq, DeepSeek, Mistral, xAI, OpenRouter, or any server that speaks the OpenAI API | The assistant understands what you ask and acts on the windows | The headset, the windows and the hands all work. Simple commands (open, close, move, scroll, volume) still run on the phone, and anything else waits for a key |
 
 ## AR, VR, MR
 
@@ -52,6 +92,13 @@ The system is a stack of layers.
 | Hands | The same camera sees your hands. The system finds your fingers, and a pinch is a click: scroll, open apps, grab windows. |
 | Voice | Say "Orion" and ask: open an app, close everything on the screen, search for something. |
 
+<table>
+  <tr>
+    <td><img src="docs/images/view_pinch.jpg" alt="Pinching to click"></td>
+    <td><img src="docs/images/view_grab_a_window.jpg" alt="Grabbing a window with one hand"></td>
+  </tr>
+</table>
+
 Every layer in more detail, with pictures: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
 ## Supported phones
@@ -63,16 +110,16 @@ OnePlus and many others. The phone also needs Google services, because ARCore is
 
 - The full list, by brand and model: [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md)
 - Tested by me so far: **Samsung Galaxy S22 Ultra (Snapdragon)**.
-- **No ARCore on your phone?** The system should still run, but the windows follow your head instead of staying in the
+- **No ARCore on your phone?** The system still runs, but the windows follow your head instead of staying in the
   room.
 
 ## The models
 
 | Job | Model | Notes |
 |---|---|---|
-| Wake word "Orion" | my own model | small, always on, runs on the phone; trained on speech I generated with the Fish Audio API in many accents and languages, plus normal speech and noise it must ignore |
+| Wake word "Orion" | my own model | small, always on, runs on the phone; catches 83.1 % of wake words from voices it never heard at 0.22 false wakes per hour |
 | Hands | MediaPipe hand landmarks (Google) | 21 points per hand; from them the system knows when you pinch |
-| Hands, next version | my own models | in the app behind Settings > Developer switches, still in training |
+| Hands, next version | my own models | in the app behind Settings > Developer, still in training |
 | Speech to text and voice | Fish Audio, or the phone's own | optional key |
 | Assistant | the language model you choose | optional key |
 
@@ -90,40 +137,41 @@ flutter build apk --release --split-per-abi
 ```
 
 The phone's APK is `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`. `install.ps1` installs it on the
-connected phone and starts it. The release build is signed with your machine's debug key until you set up your own
-keystore in `android/app/build.gradle.kts`.
+connected phone with adb and starts it. The release build is signed with your machine's debug key until you set up
+your own keystore in `android/app/build.gradle.kts`.
 
-Tests:
+The checks every change has to pass:
 
 ```
+flutter analyze
 flutter test
 cd packages/orion_assistant && flutter test
 cd packages/orion_glass && flutter test
 ```
-
-## First start
-
-1. Install the APK and allow the camera and the microphone.
-2. The first screen asks for a Fish Audio key, then for the language model: pick the provider, paste its key, pick the
-   model. Each key is checked with one real call before it is kept. Press **Skip** on either step to go without it.
-   Type the keys on the phone before it goes into the viewer.
-3. Put the phone in the viewer in landscape. The home view appears in front of you. Say "Orion" or press a volume key
-   to talk. To add or change a key later: Settings > Assistant > Change.
-4. Optional, real Android apps in windows: install [Shizuku](https://github.com/RikkaApps/Shizuku), start it with
-   wireless debugging, then turn on "Native apps through Shizuku" in Settings and allow Orion when Shizuku asks.
 
 ## Code
 
 | Path | What |
 |---|---|
 | `lib/` | The app: the shell, the windows, the hands, the head tracking, the voice session, the setup screen |
-| `packages/orion_assistant/` | The voice assistant: provider clients, the tool loop, Fish Audio voice |
+| `packages/orion_assistant/` | The voice assistant: provider clients, the tool loop, the on-device fast commands, Fish Audio voice |
 | `packages/orion_glass/` | The glass UI kit: windows, buttons, keyboard, home view |
 | `android/app/src/main/kotlin/` | Camera, ARCore, the native compositor, hand models, wake word, audio |
 | `android/app/src/main/cpp/` | The wake word audio frontend (TFLite Micro) |
 | `assets/wake/` | The wake word model and its codec file |
-| `test/` | Tests, including replays of logged sessions for the hands and the head tracking |
+| `test/` | Tests, including replays of recorded hand and head sessions |
 | `tools/` | Scripts that made the test fixtures for the hand models and the hand mask |
+
+How the code is organised, and the rules for changing it: [AGENTS.md](AGENTS.md).
+
+## Working on it with an AI assistant
+
+The repository is written down for AI coding assistants as well as people. [AGENTS.md](AGENTS.md) has the map of the
+code, how each part works, the commands, the goals, and the rules for code, comments, tests and commits. Give your
+assistant the repository and a message like:
+
+> I'm working on Orion Vision OS (https://github.com/MultiX0/orion-vision-os), a Flutter and Kotlin app that turns an
+> Android phone into a mixed reality headset. Read AGENTS.md first, then help me: *what you want to do*.
 
 ## Privacy
 
@@ -157,7 +205,14 @@ asks before sending messages or payments.
 
 - More tested phones.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Open an issue first for anything large, so we can agree on the shape
+before you spend time on it. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send code.
+
 ## Credits
+
+Orion Vision OS is made by **MultiX0**: [github.com/MultiX0](https://github.com/MultiX0).
 
 - Tracking: [ARCore](https://developers.google.com/ar) by Google
 - Hands: [MediaPipe](https://developers.google.com/mediapipe) by Google (Apache-2.0)

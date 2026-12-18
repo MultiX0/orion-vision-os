@@ -1,7 +1,7 @@
 name: orion_vision
 description: Orion Vision, a phone in headset mixed reality demo with floating glass windows.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.12.1
